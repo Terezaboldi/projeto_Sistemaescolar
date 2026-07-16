@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA ESCOLAR - Painel Integrado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ==========================================
+           1. ESQUEMA DE CORES (Palha, Marrom, Vermelho e Iluminação)
+           ========================================== */
+        :root {
+            --cor-palha: #FAF6E8;         /* Fundo palha luminoso */
+            --cor-palha-card: #FFFDF7;    /* Palha iluminado para os cards */
+            --cor-marrom-escuro: #2D1A0F; /* Texto principal e elementos fortes */
+            --cor-marrom-suave: #5C3D2E;  /* Textos secundários */
+            --cor-vermelho-onda: #E53935; /* Vermelho vivo para as ondas e títulos */
+            
+            /* Cores vivas para diferenciar assuntos */
+            --cor-cadastro: #E65100;      /* Laranja vibrante */
+            --cor-cep: #0288D1;           /* Azul tecnológico */
+            --cor-camera: #2E7D32;        /* Verde hardware */
+            --cor-notas: #8E24AA;         /* Roxo notas */
+            
+            --cor-boletim-bg: #E0F2F1;    /* Cor verde-água diferenciada para o boletim */
+            --cor-boletim-borda: #4DB6AC;
+        }
+
+        /* Configurações Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--cor-palha);
+            color: var(--cor-marrom-escuro);
+            overflow-x: hidden;
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ==========================================
+           2. HEADER: TÍTULO CENTRALIZADO EM ONDAS VERMELHAS
+           ========================================== */
+        header {
+            text-align: center;
+            padding: 40px 10px;
+            position: relative;
+        }
+
+        /* SVG para fazer o texto curvar em formato de onda real */
+        .wave-title-svg {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .wave-title-svg text {
+            font-size: 46px;
+            font-weight: 900;
+            fill: var(--cor-vermelho-onda);
+            letter-spacing: 2px;
+            text-shadow: 2px 3px 0px rgba(255, 255, 255, 0.8);
+        }
+
+        .header-subtitulo {
+            font-size: 1.2rem;
+            color: var(--cor-marrom-suave);
+            max-width: 700px;
+            margin: 15px auto 0;
+            font-weight: 600;
+        }
+
+        /* ==========================================
+           3. APRESENTAÇÃO DO PROJETO & GRÁFICO VIVO
+           ========================================== */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        @media (max-width: 900px) {
+            .intro-grid { grid-template-columns: 1fr; }
+        }
+
+        .intro-card {
+            background: var(--cor-palha-card);
+            border: 2px solid #E6DDC4;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(45, 26, 15, 0.05);
+        }
+
+        .intro-card h2 {
+            color: var(--cor-vermelho-onda);
+            margin-bottom: 15px;
+            border-bottom: 2px solid #E6DDC4;
+            padding-bottom: 10px;
+        }
+
+        /* Gráfico de Desempenho em CSS puro (Cores vivas) */
+        .grafico-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .grafico-barra-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .grafico-label {
+            width: 120px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .grafico-linha-fundo {
+            flex-grow: 1;
+            height: 20px;
+            background: #EAE3CD;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .grafico-preenchimento {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease-in-out;
+        }
+
+        /* ==========================================
+           4. ÁREA DO SISTEMA INTERATIVO (O PROJETO EXECUTÁVEL)
+           ========================================== */
+        .secao-sistema {
+            background-color: var(--cor-palha-card);
+            border: 3px solid var(--cor-marrom-suave);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(45, 26, 15, 0.1);
+            margin-bottom: 50px;
+        }
+
+        .sistema-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 1000px) {
+            .sistema-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Formulários e Inputs */
+        .grupo-campo {
+            margin-bottom: 20px;
+        }
+
+        .grupo-campo label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* Inputs e estilização por assunto */
+        .input-estilizado {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #C4B29E;
+            border-radius: 8px;
+            background-color: #FFFDF9;
+            color: var(--cor-marrom-escuro);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        /* Foco luminoso por assunto */
+        .foco-cadastro:focus { border-color: var(--cor-cadastro); box-shadow: 0 0 8px rgba(230, 81, 0, 0.2); }
+        .foco-cep:focus { border-color: var(--cor-cep); box-shadow: 0 0 8px rgba(2, 136, 209, 0.2); }
+        .foco-notas:focus { border-color: var(--cor-notas); box-shadow: 0 0 8px rgba(142, 36, 170, 0.2); }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .bloco-assunto {
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            background: #FAF7EE;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        /* Títulos dos Blocos de Assuntos com suas respectivas cores */
+        .bloco-assunto h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            border-bottom: 2px solid rgba(0,0,0,0.05);
+            padding-bottom: 8px;
+        }
+
+        .titulo-cadastro { color: var(--cor-cadastro); }
+        .titulo-cep { color: var(--cor-cep); }
+        .titulo-camera { color: var(--cor-camera); }
+        .titulo-notas { color: var(--cor-notas); }
+
+        /* Integração com Câmera / Hardware */
+        .camera-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            background: #FFF;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px dashed var(--cor-camera);
+        }
+
+        #video-webcam {
+            width: 100%;
+            max-width: 320px;
+            height: 240px;
+            background: #333;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        #canvas-foto {
+            display: none;
+        }
+
+        .foto-preview-box {
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            background: #EAE3CD;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid var(--cor-marrom-suave);
+        }
+
+        .foto-preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .botoes-camera {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Botões Estilizados */
+        .btn-custom {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #FFF;
+        }
+
+        .btn-custom:active { transform: scale(0.97); }
+        .btn-cadastro { background-color: var(--cor-cadastro); }
+        .btn-cep { background-color: var(--cor-cep); }
+        .btn-camera { background-color: var(--cor-camera); }
+        .btn-salvar { 
+            background-color: var(--cor-vermelho-onda); 
+            width: 100%; 
+            padding: 15px; 
+            font-size: 1.1rem; 
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        /* Notas e Cálculo de Média */
+        .grid-notas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 15px;
+        }
+
+        .media-live-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: #FFF;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 2px solid var(--cor-notas);
+        }
+
+        /* ==========================================
+           5. BOLETIM EM SEPARADO (COR DIFERENCIADA)
+           ========================================== */
+        .painel-boletim {
+            background-color: var(--cor-boletim-bg);
+            border: 3px solid var(--cor-boletim-borda);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(77, 182, 172, 0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .painel-boletim h3 {
+            color: #00796B;
+            text-align: center;
+            font-size: 1.4rem;
+            border-bottom: 2px solid var(--cor-boletim-borda);
+            padding-bottom: 10px;
+        }
+
+        .pesquisa-ra-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Design do Boletim Final Gerado */
+        .boletim-impressao {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #B2DFDB;
+            color: #333;
+        }
+
+        .boletim-cabecalho {
+            display: flex;
+            gap: 15px;
+            border-bottom: 2px solid #E0F2F1;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .boletim-foto {
+            width: 90px;
+            height: 110px;
+            background: #E0F2F1;
+            border-radius: 6px;
+            border: 2px solid var(--cor-boletim-borda);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .boletim-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .boletim-dados-pessoais h4 {
+            font-size: 1.1rem;
+            color: #004D40;
+            margin-bottom: 5px;
+        }
+
+        .boletim-dados-pessoais p {
+            font-size: 0.85rem;
+            margin-bottom: 3px;
+        }
+
+        .boletim-endereco {
+            font-size: 0.85rem;
+            background: #F9F9F9;
+            padding: 10px;
+            border-radius: 6px;
+            border-left: 4px solid var(--cor-cep);
+            margin-bottom: 15px;
+        }
+
+        .tabela-notas-boletim {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .tabela-boletim-th {
+            background-color: #00796B;
+            color: #FFF;
+            text-align: left;
+            padding: 8px;
+        }
+
+        .tabela-boletim-td {
+            padding: 8px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .boletim-resultado-linha {
+            font-weight: bold;
+            background: #E0F2F1;
+        }
+
+        .status-aprovado { color: #2E7D32; }
+        .status-recuperacao { color: #F57C00; }
+        .status-reprovado { color: #D32F2F; }
+
+        /* ==========================================
+           6. ETAPAS DE DESENVOLVIMENTO RECOMENDADAS
+           ========================================== */
+        .etapas-secao {
+            margin-top: 50px;
+        }
+
+        .etapas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .etapa-card {
+            background: var(--cor-palha-card);
+            border: 2px solid #E6DDC4;
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .etapa-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .e-1::before { background-color: var(--cor-cadastro); }
+        .e-2::before { background-color: var(--cor-cep); }
+        .e-3::before { background-color: var(--cor-camera); }
+        .e-4::before { background-color: var(--cor-notas); }
+
+        .etapa-numero {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            color: #FFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .e-1 .etapa-numero { background-color: var(--cor-cadastro); }
+        .e-2 .etapa-numero { background-color: var(--cor-cep); }
+        .e-3 .etapa-numero { background-color: var(--cor-camera); }
+        .e-4 .etapa-numero { background-color: var(--cor-notas); }
+
+        .etapa-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .etapa-card p {
+            font-size: 0.85rem;
+            color: var(--cor-marrom-suave);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <svg class="wave-title-svg" viewBox="0 0 800 130">
+            <path id="wavePath" d="M 50,85 Q 200,15 400,85 T 750,85" fill="none" />
+            <text font-family="inherit" font-weight="900">
+                <textPath href="#wavePath" startOffset="50%" text-anchor="middle">SISTEMA ESCOLAR</textPath>
+            </text>
+        </svg>
+        <p class="header-subtitulo">Plataforma Acadêmica de Cadastro de Alunos, Localização Dinâmica e Lançamento Automático de Notas</p>
+    </header>
+
+    <main class="container">
+
+        <section class="intro-grid">
+            <div class="intro-card">
+                <h2>O Projeto Acadêmico</h2>
+                <p>Este sistema unifica as melhores práticas de desenvolvimento integrado: manipulação robusta de banco de dados em memória, comunicação direta com hardware local do computador (Webcam) para segurança cadastral, e preenchimento ágil de endereços consumindo a API ViaCEP em tempo real.</p>
+                <p style="margin-top: 15px; font-weight: bold;">Tudo isso gerando relatórios de desempenho e boletins prontos para impressão corporativa.</p>
+            </div>
+
+            <div class="intro-card">
+                <h2>Estatísticas Escolares (Amostra)</h2>
+                <p style="font-size: 0.9rem;">Métricas simuladas em tempo real dos alunos cadastrados no banco:</p>
+                
+                <div class="grafico-box">
+                    <div class="grafico-barra-container">
+                        <div class="grafico-label">Aprovados (&ge; 7.0)</div>
+                        <div class="grafico-linha-fundo">
+                            <div class="grafico-preenchimento" style="width: 75%; background-color: var(--cor-camera);"></div>
+                        </div>
+                        <span style="font-weight: bold; font-size: 0.9rem;">75%</span>
+                    </div>
+
+                    <div class="grafico-barra-container">
+                        <div class="grafico-label">Recuperação</div>
+                        <div class="grafico-linha-fundo">
+                            <div class="grafico-preenchimento" style="width: 15%; background-color: #F57C00;"></div>
+                        </div>
+                        <span style="font-weight: bold; font-size: 0.9rem;">15%</span>
+                    </div>
+
+                    <div class="grafico-barra-container">
+                        <div class="grafico-label">Reprovados (&lt; 5.0)</div>
+                        <div class="grafico-linha-fundo">
+                            <div class="grafico-preenchimento" style="width: 10%; background-color: var(--cor-vermelho-onda);"></div>
+                        </div>
+                        <span style="font-weight: bold; font-size: 0.9rem;">10%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao-sistema">
+            <h2 style="margin-bottom: 25px; text-align: left; color: var(--cor-marrom-escuro); border-left: 5px solid var(--cor-vermelho-onda); padding-left: 15px;">
+                Área de Execução & Cadastro (Ambiente Operacional)
+            </h2>
+            
+            <div class="sistema-grid">
+                
+                <div class="painel-cadastro">
+                    
+                    <div class="bloco-assunto">
+                        <h3 class="titulo-cadastro"><i class="fa-solid fa-user-graduate"></i> 1. Identificação do Aluno</h3>
+                        <div class="form-row">
+                            <div class="grupo-campo">
+                                <label>Registro Acadêmico (RA)</label>
+                                <input type="text" id="ra-input" class="input-estilizado foco-cadastro" placeholder="Gerado automatico..." readonly>
+                            </div>
+                            <div class="grupo-campo">
+                                <label>Série / Ano</label>
+                                <select id="serie-input" class="input-estilizado foco-cadastro">
+                                    <option value="1º Ano - E.M.">1º Ano - Ensino Médio</option>
+                                    <option value="2º Ano - E.M.">2º Ano - Ensino Médio</option>
+                                    <option value="3º Ano - E.M.">3º Ano - Ensino Médio</option>
+                                    <option value="9º Ano - E.F.">9º Ano - Ensino Fundamental</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grupo-campo">
+                            <label>Nome Completo</label>
+                            <input type="text" id="nome-input" class="input-estilizado foco-cadastro" placeholder="Digite o nome completo do aluno">
+                        </div>
+                        <div class="grupo-campo">
+                            <label>Filiação (Mãe ou Pai)</label>
+                            <input type="text" id="filiacao-input" class="input-estilizado foco-cadastro" placeholder="Nome completo do responsável legal">
+                        </div>
+                    </div>
+
+                    <div class="bloco-assunto">
+                        <h3 class="titulo-cep"><i class="fa-solid fa-map-location-dot"></i> 2. Endereço Dinâmico (ViaCEP API)</h3>
+                        <div class="form-row" style="grid-template-columns: 0.8fr 1.2fr;">
+                            <div class="grupo-campo">
+                                <label>CEP (Gera busca ao sair)</label>
+                                <input type="text" id="cep-input" class="input-estilizado foco-cep" placeholder="00000-000" maxlength="9">
+                            </div>
+                            <div class="grupo-campo">
+                                <label>Logradouro / Rua</label>
+                                <input type="text" id="rua-input" class="input-estilizado foco-cep" placeholder="Preenchimento automático">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="grupo-campo">
+                                <label>Bairro</label>
+                                <input type="text" id="bairro-input" class="input-estilizado foco-cep" placeholder="Preenchimento automático">
+                            </div>
+                            <div class="grupo-campo">
+                                <label>Cidade</label>
+                                <input type="text" id="cidade-input" class="input-estilizado foco-cep" placeholder="Preenchimento automático">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="grupo-campo">
+                                <label>UF</label>
+                                <input type="text" id="uf-input" class="input-estilizado foco-cep" placeholder="UF" maxlength="2">
+                            </div>
+                            <div class="grupo-campo">
+                                <label>Número</label>
+                                <input type="text" id="numero-input" class="input-estilizado foco-cep" placeholder="Manual">
+                            </div>
+                        </div>
+                        <div class="grupo-campo">
+                            <label>Complemento (Opcional)</label>
+                            <input type="text" id="comp-input" class="input-estilizado foco-cep" placeholder="Ex: Apto, Bloco">
+                        </div>
+                    </div>
+
+                    <div class="bloco-assunto">
+                        <h3 class="titulo-camera"><i class="fa-solid fa-camera"></i> 3. Captura Biométrica da Foto</h3>
+                        <div class="camera-container">
+                            <video id="video-webcam" autoplay playsinline></video>
+                            <canvas id="canvas-foto" width="320" height="240"></canvas>
+                            
+                            <div class="foto-preview-box">
+                                <img id="foto-preview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%235C3D2E'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" alt="Visualização da foto">
+                            </div>
+
+                            <div class="botoes-camera">
+                                <button type="button" class="btn-custom btn-camera" onclick="iniciarWebcam()"><i class="fa-solid fa-power-off"></i> Ligar Câmera</button>
+                                <button type="button" class="btn-custom btn-camera" onclick="capturarFoto()"><i class="fa-solid fa-shutter-button"></i> Capturar</button>
+                                <label class="btn-custom btn-cep" style="cursor: pointer; display: inline-flex; align-items: center;">
+                                    <i class="fa-solid fa-upload"></i> Upload local
+                                    <input type="file" id="upload-foto" style="display: none;" accept="image/*" onchange="carregarFotoLocal(event)">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bloco-assunto">
+                        <h3 class="titulo-notas"><i class="fa-solid fa-receipt"></i> 4. Notas Acadêmicas</h3>
+                        <div class="grid-notas">
+                            <div class="grupo-campo">
+                                <label>Matemática</label>
+                                <input type="number" id="nota-mat" class="input-estilizado foco-notas" min="0" max="10" step="0.1" value="0" oninput="calcularMediaAoVivo()">
+                            </div>
+                            <div class="grupo-campo">
+                                <label>Português</label>
+                                <input type="number" id="nota-port" class="input-estilizado foco-notas" min="0" max="10" step="0.1" value="0" oninput="calcularMediaAoVivo()">
+                            </div>
+                            <div class="grupo-campo">
+                                <label>Ciências</label>
+                                <input type="number" id="nota-cie" class="input-estilizado foco-notas" min="0" max="10" step="0.1" value="0" oninput="calcularMediaAoVivo()">
+                            </div>
+                            <div class="grupo-campo">
+                                <label>História</label>
+                                <input type="number" id="nota-hist" class="input-estilizado foco-notas" min="0" max="10" step="0.1" value="0" oninput="calcularMediaAoVivo()">
+                            </div>
+                        </div>
+                        <div class="media-live-box" id="media-live-box">
+                            Média Parcial: 0.0 - STATUS: REPROVADO
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-custom btn-salvar" onclick="salvarAluno()"><i class="fa-solid fa-floppy-disk"></i> Cadastrar e Processar Aluno</button>
+
+                </div>
+
+                <div class="painel-boletim">
+                    <h3><i class="fa-solid fa-address-book"></i> Emissão de Boletim Escolar</h3>
+                    
+                    <div class="pesquisa-ra-box">
+                        <input type="text" id="pesquisa-ra" class="input-estilizado" placeholder="Consultar por RA..." style="border-color: var(--cor-boletim-borda)">
+                        <button class="btn-custom" style="background-color: #00796B;" onclick="consultarRA()"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+
+                    <div class="boletim-impressao" id="boletim-impressao-area">
+                        <div style="text-align: center; color: #888; padding: 40px 0;" id="boletim-vazio">
+                            <i class="fa-solid fa-print" style="font-size: 3rem; margin-bottom: 15px; color: #B2DFDB;"></i>
+                            <p>Insira dados no formulário, cadastre o aluno e faça a pesquisa utilizando o RA para renderizar o boletim completo nesta seção.</p>
+                        </div>
+
+                        <div id="boletim-conteudo" style="display: none;">
+                            <div class="boletim-cabecalho">
+                                <div class="boletim-foto" id="bol-foto-preview">
+                                    </div>
+                                <div class="boletim-dados-pessoais">
+                                    <h4 id="bol-nome">---</h4>
+                                    <p><strong>RA Acadêmico:</strong> <span id="bol-ra">---</span></p>
+                                    <p><strong>Ano letivo:</strong> <span id="bol-serie">---</span></p>
+                                    <p><strong>Filiação:</strong> <span id="bol-filiacao">---</span></p>
+                                </div>
+                            </div>
+
+                            <div class="boletim-endereco" id="bol-endereco">
+                                <strong>Endereço:</strong> Logradouro não encontrado.
+                            </div>
+
+                            <table class="tabela-boletim">
+                                <thead>
+                                    <tr>
+                                        <th class="tabela-boletim-th">Matéria Disciplinar</th>
+                                        <th class="tabela-boletim-th" style="text-align: right;">Nota</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="tabela-boletim-td">Matemática</td>
+                                        <td class="tabela-boletim-td" style="text-align: right;" id="bol-n-mat">0.0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tabela-boletim-td">Língua Portuguesa</td>
+                                        <td class="tabela-boletim-td" style="text-align: right;" id="bol-n-port">0.0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tabela-boletim-td">Ciências Biológicas</td>
+                                        <td class="tabela-boletim-td" style="text-align: right;" id="bol-n-cie">0.0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tabela-boletim-td">História Geral</td>
+                                        <td class="tabela-boletim-td" style="text-align: right;" id="bol-n-hist">0.0</td>
+                                    </tr>
+                                    <tr class="boletim-resultado-linha">
+                                        <td class="tabela-boletim-td">MÉDIA GLOBAL</td>
+                                        <td class="tabela-boletim-td" style="text-align: right;" id="bol-media-final">0.0</td>
+                                    </tr>
+                                    <tr class="boletim-resultado-linha">
+                                        <td class="tabela-boletim-td">RESULTADO GERAL</td>
+                                        <td class="tabela-boletim-td" style="text-align: right;" id="bol-status">---</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <button class="btn-custom" style="width: 100%; margin-top: 15px; background: #00796B; justify-content: center;" onclick="window.print()"><i class="fa-solid fa-print"></i> Exportar / Imprimir Boletim</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="etapas-secao">
+            <h2 style="margin-bottom: 25px; text-align: left; border-left: 5px solid var(--cor-vermelho-onda); padding-left: 15px;">
+                Roteiro do Desenvolvimento Realizado
+            </h2>
+            <div class="etapas-grid">
+                <div class="etapa-card e-1">
+                    <div class="etapa-numero">1</div>
+                    <h4>Modelagem Relacional</h4>
+                    <p>Banco estruturado em memória do navegador (LocalStorage) contendo registros sanitizados de Aluno, Dados da Família e Notas.</p>
+                </div>
+                <div class="etapa-card e-2">
+                    <div class="etapa-numero">2</div>
+                    <h4>API ViaCEP Consumida</h4>
+                    <p>Requisição assíncrona baseada em Promises para buscar CEP dinamicamente via evento 'blur' e preencher os dados de localização.</p>
+                </div>
+                <div class="etapa-card e-3">
+                    <div class="etapa-numero">3</div>
+                    <h4>Hardware e Webcam</h4>
+                    <p>Ativação de câmera do dispositivo utilizando a API MediaDevices. Captura em frame de canvas HTML5 para biometria local do aluno.</p>
+                </div>
+                <div class="etapa-card e-4">
+                    <div class="etapa-numero">4</div>
+                    <h4>Cálculos de Média</h4>
+                    <p>Mecanismo interno lógico avalia as notas de 0 a 10, validando a aprovação dinâmica dos boletins do sistema.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Banco de Dados em Memória utilizando LocalStorage para persistência
+        let bancoAlunos = JSON.parse(localStorage.getItem('bancoAlunos')) || [];
+        let fotoDataUrl = ""; // Armazena temporariamente a foto do aluno ativo em base64
+
+        // Gerar número de RA único ao carregar a página
+        function gerarRA() {
+            const numeroAleatorio = Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('ra-input').value = `RA${numeroAleatorio}`;
+        }
+        window.onload = gerarRA;
+
+        // 1. INTEGRAÇÃO VIACEP
+        const cepInput = document.getElementById('cep-input');
+        cepInput.addEventListener('blur', function() {
+            let cep = cepInput.value.replace(/\D/g, ''); // Limpa caracteres não numéricos
+            if (cep.length === 8) {
+                fetch(`https://viacep.com.br/ws/${cep}/json/`)
+                    .then(response => response.json())
+                    .then(dados => {
+                        if (!dados.erro) {
+                            document.getElementById('rua-input').value = dados.logradouro;
+                            document.getElementById('bairro-input').value = dados.bairro;
+                            document.getElementById('cidade-input').value = dados.localidade;
+                            document.getElementById('uf-input').value = dados.uf;
+                        } else {
+                            alert("O CEP inserido não foi localizado na base do ViaCEP.");
+                        }
+                    })
+                    .catch(err => {
+                        alert("Falha de conexão ao requisitar a API de endereços.");
+                    });
+            }
+        });
+
+        // 2. ACESSO À WEBCAM (HARDWARE)
+        const video = document.getElementById('video-webcam');
+        const canvas = document.getElementById('canvas-foto');
+        const preview = document.getElementById('foto-preview');
+
+        function iniciarWebcam() {
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(stream => {
+                    video.srcObject = stream;
+                })
+                .catch(err => {
+                    alert("Acesso negado ou webcam não detectada no dispositivo.");
+                });
+        }
+
+        function capturarFoto() {
+            const contexto = canvas.getContext('2d');
+            contexto.drawImage(video, 0, 0, canvas.width, canvas.height);
+            fotoDataUrl = canvas.toDataURL('image/png');
+            preview.src = fotoDataUrl;
+        }
+
+        function carregarFotoLocal(event) {
+            const leitor = new FileReader();
+            leitor.onload = function(){
+                fotoDataUrl = leitor.result;
+                preview.src = fotoDataUrl;
+            };
+            leitor.readAsDataURL(event.target.files[0]);
+        }
+
+        // 3. CALCULO DE MÉDIA DINÂMICA AO VIVO
+        function calcularMediaAoVivo() {
+            const n1 = parseFloat(document.getElementById('nota-mat').value) || 0;
+            const n2 = parseFloat(document.getElementById('nota-port').value) || 0;
+            const n3 = parseFloat(document.getElementById('nota-cie').value) || 0;
+            const n4 = parseFloat(document.getElementById('nota-hist').value) || 0;
+
+            const media = (n1 + n2 + n3 + n4) / 4;
+            let status = "";
+            if (media >= 7.0) status = "APROVADO";
+            else if (media >= 5.0) status = "RECUPERAÇÃO";
+            else status = "REPROVADO";
+
+            const output = document.getElementById('media-live-box');
+            output.innerText = `Média Parcial: ${media.toFixed(2)} - STATUS: ${status}`;
+            
+            // Mudança de cores do alerta
+            if (media >= 7.0) output.style.color = 'var(--cor-camera)';
+            else if (media >= 5.0) output.style.color = '#F57C00';
+            else output.style.color = 'var(--cor-vermelho-onda)';
+        }
+
+        // 4. SALVAR E PROCESSAR CADASTRO COMPLETO
+        function salvarAluno() {
+            const ra = document.getElementById('ra-input').value;
+            const nome = document.getElementById('nome-input').value;
+            const serie = document.getElementById('serie-input').value;
+            const filiacao = document.getElementById('filiacao-input').value;
+            
+            // Endereço
+            const cep = document.getElementById('cep-input').value;
+            const rua = document.getElementById('rua-input').value;
+            const bairro = document.getElementById('bairro-input').value;
+            const cidade = document.getElementById('cidade-input').value;
+            const uf = document.getElementById('uf-input').value;
+            const numero = document.getElementById('numero-input').value;
+            const complemento = document.getElementById('comp-input').value;
+
+            // Notas
+            const n1 = parseFloat(document.getElementById('nota-mat').value) || 0;
+            const n2 = parseFloat(document.getElementById('nota-port').value) || 0;
+            const n3 = parseFloat(document.getElementById('nota-cie').value) || 0;
+            const n4 = parseFloat(document.getElementById('nota-hist').value) || 0;
+
+            if (!nome || !filiacao || !cep || !rua) {
+                alert("Por favor, certifique-se de preencher Nome, Filiação e Dados de CEP válidos!");
+                return;
+            }
+
+            const mediaFinal = (n1 + n2 + n3 + n4) / 4;
+            let statusFinal = "";
+            if (mediaFinal >= 7.0) statusFinal = "APROVADO";
+            else if (mediaFinal >= 5.0) statusFinal = "RECUPERAÇÃO";
+            else statusFinal = "REPROVADO";
+
+            // Cria o objeto estruturado do Aluno
+            const novoAluno = {
+                ra, nome, serie, filiacao,
+                endereco: { cep, rua, bairro, cidade, uf, numero, complemento },
+                notas: { n1, n2, n3, n4 },
+                mediaFinal,
+                statusFinal,
+                foto: fotoDataUrl || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%235C3D2E'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>"
+            };
+
+            // Salva
+            bancoAlunos.push(novoAluno);
+            localStorage.setItem('bancoAlunos', JSON.stringify(bancoAlunos));
+
+            alert(`Aluno ${nome} registrado com sucesso! R.A gerado: ${ra}`);
+            
+            // Joga o R.A para a caixa de pesquisa do boletim para facilitar a consulta
+            document.getElementById('pesquisa-ra').value = ra;
+            consultarRA();
+
+            // Limpa form e gera novo RA
+            limparFormulario();
+        }
+
+        function limparFormulario() {
+            document.getElementById('nome-input').value = "";
+            document.getElementById('filiacao-input').value = "";
+            document.getElementById('cep-input').value = "";
+            document.getElementById('rua-input').value = "";
+            document.getElementById('bairro-input').value = "";
+            document.getElementById('cidade-input').value = "";
+            document.getElementById('uf-input').value = "";
+            document.getElementById('numero-input').value = "";
+            document.getElementById('comp-input').value = "";
+            document.getElementById('nota-mat').value = 0;
+            document.getElementById('nota-port').value = 0;
+            document.getElementById('nota-cie').value = 0;
+            document.getElementById('nota-hist').value = 0;
+            fotoDataUrl = "";
+            document.getElementById('foto-preview').src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%235C3D2E'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>";
+            gerarRA();
+            calcularMediaAoVivo();
+        }
+
+        // 5. ENCONTRAR ALUNO E APRESENTAR NO BOLETIM EM SEPARADO
+        function consultarRA() {
+            const raDeBusca = document.getElementById('pesquisa-ra').value.trim();
+            const alunoEncontrado = bancoAlunos.find(aluno => aluno.ra === raDeBusca);
+
+            const containerVazio = document.getElementById('boletim-vazio');
+            const containerConteudo = document.getElementById('boletim-conteudo');
+
+            if (alunoEncontrado) {
+                containerVazio.style.display = 'none';
+                containerConteudo.style.display = 'block';
+
+                // Aplica dados pessoais no layout separado
+                document.getElementById('bol-nome').innerText = alunoEncontrado.nome;
+                document.getElementById('bol-ra').innerText = alunoEncontrado.ra;
+                document.getElementById('bol-serie').innerText = alunoEncontrado.serie;
+                document.getElementById('bol-filiacao').innerText = alunoEncontrado.filiacao;
+
+                // Endereço estruturado
+                const end = alunoEncontrado.endereco;
+                document.getElementById('bol-endereco').innerHTML = `
+                    <strong>Endereço Completo Estruturado:</strong><br>
+                    Rua: ${end.rua}, Nº ${end.numero} ${end.complemento ? ' - ' + end.complemento : ''}<br>
+                    Bairro: ${end.bairro} | Cidade: ${end.cidade} - ${end.uf} | CEP: ${end.cep}
+                `;
+
+                // Imagem de Biometria
+                document.getElementById('bol-foto-preview').innerHTML = `<img src="${alunoEncontrado.foto}">`;
+
+                // Notas e Resultados
+                document.getElementById('bol-n-mat').innerText = alunoEncontrado.notas.n1.toFixed(1);
+                document.getElementById('bol-n-port').innerText = alunoEncontrado.notas.n2.toFixed(1);
+                document.getElementById('bol-n-cie').innerText = alunoEncontrado.notas.n3.toFixed(1);
+                document.getElementById('bol-n-hist').innerText = alunoEncontrado.notas.n4.toFixed(1);
+
+                document.getElementById('bol-media-final').innerText = alunoEncontrado.mediaFinal.toFixed(2);
+                
+                // Trata status de aprovação
+                const statSpan = document.getElementById('bol-status');
+                statSpan.innerText = alunoEncontrado.statusFinal;
+                statSpan.className = ""; // limpa anteriores
+                if (alunoEncontrado.mediaFinal >= 7.0) {
+                    statSpan.classList.add("status-aprovado");
+                } else if (alunoEncontrado.mediaFinal >= 5.0) {
+                    statSpan.classList.add("status-recuperacao");
+                } else {
+                    statSpan.classList.add("status-reprovado");
+                }
+
+            } else {
+                alert("Nenhum registro com o RA fornecido foi localizado.");
+                containerVazio.style.display = 'block';
+                containerConteudo.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
